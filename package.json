@@ -1,0 +1,13 @@
+{
+  "name": "next-route-handler-compress",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "start": "DEBUG=compression node .next/standalone/server.js"
+  },
+  "dependencies": {
+    "next": "16.4.5",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  }
+}
