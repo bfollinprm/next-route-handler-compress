@@ -1,4 +1,7 @@
-// A dynamic page, for comparison: Next's `compress` gzips it.
+// A dynamic page, for comparison.
+//
+// Compression: none here. It relies on Next's `compress: true` in
+// next.config.mjs, which gzips it.
 export const dynamic = "force-dynamic";
 
 export default function Page() {

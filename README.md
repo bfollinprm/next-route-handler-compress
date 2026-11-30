@@ -23,11 +23,13 @@ Route Handler:
 
 ## The routes
 
-| Route | What it does |
-| --- | --- |
-| `/page` | A dynamic page, for comparison. Next gzips it. |
-| `/body` | A Route Handler returning 21.6 MB of HTML, left to `compress`. |
-| `/body-self-compressed` | The same HTML, gzipped by the handler, which sets `Content-Encoding: gzip`. |
+`next.config.mjs` sets `compress: true` explicitly (it's also the default).
+
+| Route | What it is | Who compresses it |
+| --- | --- | --- |
+| `/page` | A dynamic page, for comparison | Next's `compress` |
+| `/body` | A Route Handler returning 21.6 MB of HTML | Next's `compress` |
+| `/body-self-compressed` | The same HTML | The handler, with `zlib.gzipSync` and `Content-Encoding: gzip` |
 
 ## Run it
 

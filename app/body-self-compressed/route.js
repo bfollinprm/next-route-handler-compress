@@ -1,8 +1,11 @@
 import { gzipSync } from "node:zlib";
 
-// The same document, compressed by the handler itself: the usual workaround
-// when `compress` leaves a Route Handler's response alone. Since 16.4.5 Next
-// drops the handler's `Content-Encoding`, so the gzip bytes go out unlabeled.
+// The same document as /body.
+//
+// Compression: done here, with Node's zlib, and labeled with
+// `Content-Encoding: gzip`. This is the usual workaround for `compress`
+// skipping Route Handlers. Since 16.4.5 Next drops the handler's
+// `Content-Encoding`, so the gzip bytes go out unlabeled.
 export const dynamic = "force-dynamic";
 
 export async function GET() {
