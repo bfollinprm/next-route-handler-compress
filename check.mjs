@@ -47,9 +47,11 @@ function readable({ encoding, body }) {
 try {
   await waitForServer();
   const cases = [
-    ["/page", "page, left to `compress`"],
-    ["/body", "Route Handler, left to `compress`"],
-    ["/body-self-compressed", "Route Handler, gzips itself"],
+    ["/page", "App Router page, left to `compress`"],
+    ["/body", "App Router Route Handler, left to `compress`"],
+    ["/body-self-compressed", "App Router Route Handler, gzips itself"],
+    ["/api/body", "Pages Router API route, left to `compress`"],
+    ["/api/body-self-compressed", "Pages Router API route, gzips itself"],
   ];
   let failed = false;
   for (const [path, label] of cases) {
@@ -67,7 +69,7 @@ try {
   }
   console.log(
     failed
-      ? "\nA Route Handler cannot get a large response under the limit: `compress` skips it, and Next strips the header it would set itself."
+      ? "\nAn App Router Route Handler cannot get a large response under the limit: `compress` skips it, and Next strips the header it would set itself."
       : "\nAll routes fit under the limit and are readable.",
   );
 } finally {
