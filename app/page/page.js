@@ -1,3 +1,4 @@
+// A dynamic page, for comparison: Next's `compress` gzips it.
 export const dynamic = "force-dynamic";
 
 export default function Page() {
